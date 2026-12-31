@@ -2,7 +2,7 @@
 
 A small React page that presents links to the SettleIQ and DizzyBot applications. It is a launcher only: this repository does not implement either linked application.
 
-![Launcher page running locally](docs/screenshot.png)
+> **Status:** This was a team hackathon project that won **2nd prize**. The repository contains only partial launcher/frontend code, not the full application, so it is incomplete and may not work as expected.
 
 ## What it does
 
