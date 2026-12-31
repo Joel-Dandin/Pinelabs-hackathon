@@ -1,16 +1,66 @@
-# React + Vite
+# Pinelabs Hackathon Launcher
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React page that presents links to the SettleIQ and DizzyBot applications. It is a launcher only: this repository does not implement either linked application.
 
-Currently, two official plugins are available:
+![Launcher page running locally](docs/screenshot.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+- Renders a centered welcome screen with SettleIQ and DizzyBot links.
+- Opens configured destinations in a new browser tab.
+- Uses `#` as the destination when a link variable is unset, so configure the URLs before relying on the buttons to navigate.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the ESLint configuration
+- React 19
+- Vite 8
+- Plain CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Requirements
+
+Install a Node.js release supported by Vite 8 and npm. No backend service is used by this page.
+
+## Run locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Vite prints the local development URL. To create and serve a production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+Run the repository's lint command with `npm run lint`.
+
+## Link configuration
+
+Set these Vite environment variables in your local environment or an ignored `.env` file:
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SETTLE_IQ_URL` | Destination for the SettleIQ button |
+| `VITE_DIZZY_BOT_URL` | Destination for the DizzyBot button |
+
+For example, use your own destinations (the values below are placeholders):
+
+```dotenv
+VITE_SETTLE_IQ_URL=https://example.com/settleiq
+VITE_DIZZY_BOT_URL=https://example.com/dizzybot
+```
+
+Vite exposes variables prefixed with `VITE_` to browser code. Do not put private credentials in these values.
+
+## Project layout
+
+```text
+src/App.jsx       Launcher markup and link configuration
+src/App.css       Launcher styling
+src/main.jsx      React entry point
+public/           Static public assets
+```
+
+There is no test script or test suite configured in `package.json`.
